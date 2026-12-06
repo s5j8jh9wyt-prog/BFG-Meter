@@ -10,8 +10,8 @@ import XCTest
 final class Encryption2Tests: XCTestCase {
 
     private let bluetoothName = "2LCN1234567"
-    private let password = hex("000102030405060708090a0b0c0d0e0f")
-    private let authParameter = hex("f0e0d0c0b0a090807060504030201000")
+    private var password: [UInt8] { hex("000102030405060708090a0b0c0d0e0f") }
+    private var authParameter: [UInt8] { hex("f0e0d0c0b0a090807060504030201000") }
 
     // MARK: - AES-128
 
