@@ -193,7 +193,7 @@ struct ContentView: View {
                                 try await session.writeProfile(choice.profile)
                             } catch {
                                 await MainActor.run {
-                                    session.lastError = error.localizedDescription
+                                    session.report(error)
                                 }
                             }
                         }
