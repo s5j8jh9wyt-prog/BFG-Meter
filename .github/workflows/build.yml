@@ -1,0 +1,44 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 显示环境
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          swift --version
+
+      - name: 单元测试
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee test.log
+        continue-on-error: false
+
+      - name: 编译并打包 IPA
+        run: bash build_ipa.sh
+
+      - name: 上传 IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: BFGMeter-unsigned-ipa
+          path: build/BFGMeter-unsigned.ipa
+          if-no-files-found: error
+
+      - name: 失败时导出日志
+        if: failure()
+        run: |
+          echo "--- test.log ---"
+          cat test.log 2>/dev/null || true
+          echo "--- build dir ---"
+          ls -la build 2>/dev/null || true
