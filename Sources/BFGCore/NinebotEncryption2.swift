@@ -219,10 +219,13 @@ public final class NinebotEncryption2 {
             offset += 16
         }
 
-        var maskBlock = [UInt8](repeating: 0, count: 16)
-        maskBlock[0] = 1
-        maskBlock[15] = 0
-        let mask = cipher.encryptBlock(maskBlock)
+        // The mask block is the nonce block with byte 0 flipped to 1 and the
+        // length byte cleared. It keeps the nonce in the middle: building it as
+        // a fresh all-zero block here silently produces a different mask, and
+        // the MAC then fails to verify on the vehicle.
+        block[0] = 1
+        block[15] = 0
+        let mask = cipher.encryptBlock(block)
 
         var tag = [UInt8](repeating: 0, count: 4)
         for i in 0..<4 { tag[i] = state[i] ^ mask[i] }
