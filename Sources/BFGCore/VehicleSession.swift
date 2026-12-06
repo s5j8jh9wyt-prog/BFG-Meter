@@ -48,6 +48,12 @@ public final class VehicleSession: ObservableObject {
 
     public var isAuthenticated: Bool { authState.isAuthenticated }
 
+    /// Records a failure raised by the view layer, such as a refused write.
+    public func report(_ error: Error) {
+        lastError = error.localizedDescription
+        append("失败：\(error.localizedDescription)")
+    }
+
     // MARK: - Handshake
 
     /// Connects, authenticates with a saved credential, or pairs when there is none.
