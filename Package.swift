@@ -4,21 +4,19 @@ import PackageDescription
 let package = Package(
     name: "BFGMeter",
     platforms: [
-        .iOS(.v16)
+        // `swift test` on a macOS runner builds for macOS, so the platform
+        // needs declaring here too or SwiftUI's ObservableObject/@Published
+        // resolve against a 10.13 baseline and fail.
+        .iOS(.v16),
+        .macOS(.v13),
     ],
     products: [
         .library(name: "BFGCore", targets: ["BFGCore"]),
-        .executable(name: "BFGMeter", targets: ["BFGApp"]),
     ],
     targets: [
         .target(
             name: "BFGCore",
             path: "Sources/BFGCore"
-        ),
-        .executableTarget(
-            name: "BFGApp",
-            dependencies: ["BFGCore"],
-            path: "Sources/BFGApp"
         ),
         .testTarget(
             name: "BFGCoreTests",
