@@ -1,5 +1,4 @@
 import SwiftUI
-import BFGCore
 
 struct ContentView: View {
     @EnvironmentObject private var transport: BLETransport
