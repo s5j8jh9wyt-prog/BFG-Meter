@@ -192,7 +192,7 @@ extension BLETransport: CBCentralManagerDelegate {
     }
 
     /// Ninebot firmware exposes its serial as a manufacturer data field.
-    private static func serialFromAdvertisement(_ data: [String: Any]) -> String? {
+    nonisolated private static func serialFromAdvertisement(_ data: [String: Any]) -> String? {
         guard let manufacturer = data[CBAdvertisementDataManufacturerDataKey] as? Data,
               manufacturer.count > 4 else { return nil }
         // Bytes 0-1 are the company id; the serial follows as ASCII.
